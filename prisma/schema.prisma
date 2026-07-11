@@ -1,0 +1,87 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "./generated"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  admin
+  manager
+}
+
+model Admin {
+  id        String @id @default(uuid())
+  firstName String @map("first_name") @db.VarChar(255)
+  lastName  String @map("last_name") @db.VarChar(255)
+  email     String @unique @db.VarChar(255)
+  password  String @db.Text
+  role      Role
+
+  createdAT DateTime @default(now()) @map("created_at") @db.Timestamptz()
+
+  @@map("admin")
+}
+
+model Destination {
+  id    String @id @default(uuid())
+  en    Json   @db.JsonB
+  ru    Json   @db.JsonB
+  it    Json   @db.JsonB
+  fr    Json   @db.JsonB
+  image String
+
+  createdAT DateTime @default(now()) @map("created_at") @db.Timestamptz()
+
+  @@map("Destination")
+}
+
+model Tour {
+  id        String   @id @default(uuid())
+  en        Json     @db.JsonB
+  ru        Json     @db.JsonB
+  it        Json     @db.JsonB
+  fr        Json     @db.JsonB
+  image     String
+  createdAT DateTime @default(now()) @map("created_at") @db.Timestamptz()
+
+  @@map("tour")
+}
+
+model Consultation {
+  id    String @id @default(uuid())
+  name  String @db.VarChar(255)
+  phone String @db.VarChar(255)
+  email String @db.VarChar(255)
+
+  createdAT DateTime @default(now()) @map("created_at") @db.Timestamptz()
+
+  @@map("Consultation")
+}
+
+model Comments {
+  id          String @id @default(uuid())
+  name        String @db.VarChar(255)
+  email       String @db.VarChar(255)
+  rateUs      Int    @default(0) @map("rate_us")
+  description String @db.VarChar(255)
+
+  createdAT DateTime @default(now()) @map("created_at") @db.Timestamptz()
+
+  @@map("Comments")
+}
+
+model booking {
+  id     String @id @default(uuid())
+  name   String @db.VarChar(255)
+  email  String @db.VarChar(255)
+  phone  String @db.VarChar(255)
+  date   String
+  people Int    @default(1)
+
+  createdAT DateTime @default(now()) @map("created_at") @db.Timestamptz()
+
+  @@map("booking")
+}
