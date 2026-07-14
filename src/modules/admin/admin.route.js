@@ -7,8 +7,8 @@ const router = require("express").Router();
 
 router
   .post("/admins", authMiddleware, roleAccessMiddleware(['admin']), adminController.createController)
-  .get("/admins", authMiddleware, adminController.getAllController)
-  .get("/admins/:id", authMiddleware, adminController.getOneController)
+  .get("/admins", adminController.getAllController)
+  .get("/admins/:id", adminController.getOneController)
   .put("/admins/:id", authMiddleware, roleAccessMiddleware(['admin']), adminController.updateController)
   .delete("/admins/:id", authMiddleware, roleAccessMiddleware(['admin']), adminController.deleteController);
 

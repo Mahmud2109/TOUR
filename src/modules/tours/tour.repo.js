@@ -5,7 +5,7 @@ class TourRepo {
     return await prisma.tour.create({ data });
   }
   async findMany() {
-    return await prisma.tour.findMany();
+    return await prisma.tour.findMany({ orderBy: { createdAT: 'desc' } });
   }
   async findOne(id) {
     return await prisma.tour.findUnique({ where: { id } });

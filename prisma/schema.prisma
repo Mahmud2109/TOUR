@@ -26,27 +26,26 @@ model Admin {
 }
 
 model Destination {
-  id    String @id @default(uuid())
-  en    Json   @db.JsonB
-  ru    Json   @db.JsonB
-  it    Json   @db.JsonB
-  fr    Json   @db.JsonB
-  image String
-
-  createdAT DateTime @default(now()) @map("created_at") @db.Timestamptz()
-
-  @@map("Destination")
-}
-
-model Tour {
   id        String   @id @default(uuid())
   en        Json     @db.JsonB
   ru        Json     @db.JsonB
   it        Json     @db.JsonB
   fr        Json     @db.JsonB
   image     String
+  tours     Tour[]
   createdAT DateTime @default(now()) @map("created_at") @db.Timestamptz()
-
+  @@map("Destination")
+}
+model Tour {
+  id            String       @id @default(uuid())
+  en            Json         @db.JsonB
+  ru            Json         @db.JsonB
+  it            Json         @db.JsonB
+  fr            Json         @db.JsonB
+  image         String
+  destinationId String?      @map("destination_id")
+  destination   Destination? @relation(fields: [destinationId], references: [id], onDelete: SetNull)
+  createdAT     DateTime     @default(now()) @map("created_at") @db.Timestamptz()
   @@map("tour")
 }
 

@@ -2,32 +2,27 @@ const { AppError } = require("../../utils/app-error");
 const destinationRepo = require("./destination.repo");
 
 class destinationService {
-  async create(body, id) {
-    const data = { ...body };
-    return await destinationRepo.create(data);
+  async create(body) {
+    return await destinationRepo.create(body);
   }
   async getAll() {
     const destination = await destinationRepo.findMany();
-    if (!destination) {
-      throw new AppError("destination topilmadi", 404);
-    }
+    if (!destination) throw new AppError("destination topilmadi", 404);
     return destination;
   }
   async getOne(id) {
     const destination = await destinationRepo.findOne(id);
-    if (!destination) {
-      throw new AppError("destination topilmadi");
-    }
+    if (!destination) throw new AppError("destination topilmadi", 404);
     return destination;
   }
   async update(id, body) {
-    const destination = await destinationRepo.update();
+    await this.getOne(id);
+    return await destinationRepo.update(id, body);
   }
   async delete(id) {
-    return await destinationRepo.delete();
-    if (!destination) {
-      throw new AppError("destination topilmadi");
-    }
+    await this.getOne(id);
+    return await destinationRepo.delete(id);
   }
 }
+
 module.exports = new destinationService();
